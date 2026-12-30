@@ -1,0 +1,3 @@
+-keep class dev.samsara.lsp.MenuEntry { *; }
+-keepattributes InnerClasses,EnclosingMethod,Signature
+-keep class dev.samsara.menu.LayoutFilePicker { *; }

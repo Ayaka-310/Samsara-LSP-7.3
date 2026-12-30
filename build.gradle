@@ -1,0 +1,12 @@
+plugins { id 'com.android.application' version '8.11.1' apply false }
+
+tasks.register('sourcePackage', Zip) {
+    def releaseVersion = providers.provider { project(':lsp').android.defaultConfig.versionName.tokenize('-')[0] }
+    destinationDirectory = releaseVersion.map { layout.projectDirectory.dir("dist/${it}") }
+    archiveFileName = releaseVersion.map { "Zako-Genshen-${it}-source.zip" }
+    into('Samsara-LSP') {
+        from(rootDir)
+        exclude '**/.git/**', '**/.gradle/**', '**/.cxx/**', '**/build/**', '**/dist/**', '**/release/**'
+        exclude '**/.signing/**', '**/.idea/**', '**/__pycache__/**', '**/local.properties', '**/*.log', '**/*.jks', '**/*.keystore'
+    }
+}

@@ -1,0 +1,67 @@
+plugins { id 'com.android.application' }
+def signingProperties = new Properties()
+def signingFile = rootProject.file('.signing/release.properties')
+if (signingFile.exists()) signingFile.withInputStream { signingProperties.load(it) }
+android {
+    namespace 'dev.samsara.lsp'
+    compileSdk 36
+    packaging { jniLibs { useLegacyPackaging true } }
+    defaultConfig {
+        applicationId 'esp.zako.genshen'
+        minSdk 30
+        targetSdk 36
+        versionCode 734
+        versionName '0730.4'
+    }
+    signingConfigs {
+        release {
+            if (signingFile.exists()) {
+                storeFile rootProject.file('.signing/' + signingProperties['storeFile'])
+                storePassword signingProperties['storePassword']
+                keyAlias signingProperties['keyAlias']
+                keyPassword signingProperties['keyPassword']
+            }
+        }
+    }
+    buildTypes {
+        release {
+            debuggable false
+            jniDebuggable false
+            minifyEnabled true
+            shrinkResources true
+            signingConfig signingConfigs.release
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+}
+dependencies {
+    implementation project(':menu')
+    compileOnly files('libs/libxposed-api-102.jar')
+}
+
+tasks.register('exportDebugPackage', Copy) {
+    dependsOn 'packageDebug'
+    def releaseVersion = android.defaultConfig.versionName.tokenize('-')[0]
+    from(layout.buildDirectory.dir('outputs/apk/debug')) { include '*.apk' }
+    into(rootProject.layout.projectDirectory.dir("dist/${releaseVersion}"))
+    rename { "Samsara-LSP-${releaseVersion}.apk" }
+}
+tasks.configureEach { if (name == 'assembleDebug') finalizedBy 'exportDebugPackage', ':sourcePackage' }
+
+tasks.register('exportReleasePackage', Copy) {
+    dependsOn 'packageRelease'
+    from(layout.buildDirectory.dir('outputs/apk/release')) { include '*.apk'; exclude '*unsigned*' }
+    into(rootProject.layout.projectDirectory.dir("dist/${android.defaultConfig.versionName}"))
+    rename { "Zako-Genshen-${android.defaultConfig.versionName}-release.apk" }
+}
+tasks.configureEach { if (name == 'assembleRelease') finalizedBy 'exportReleasePackage', ':sourcePackage' }

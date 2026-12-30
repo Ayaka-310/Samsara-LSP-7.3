@@ -1,0 +1,4 @@
+Repository: https://github.com/jmpews/Dobby
+Commit: 21f07a5ce184cda9346afb8009c07fe7e47390d0
+Static archive: arm64-v8a/libdobby.a
+NDK r28; Android API 23; arm64-v8a; Release; DOBBY_DEBUG=OFF; Plugin.SymbolResolver=OFF

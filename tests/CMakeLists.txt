@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.20)
+project(SamsaraTests LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(NATIVE "../menu/src/main/cpp")
+set(IMGUI "${NATIVE}/third_party/imgui")
+add_executable(ui_check UiCheck.cpp
+    ${IMGUI}/imgui.cpp ${IMGUI}/imgui_draw.cpp
+    ${IMGUI}/imgui_tables.cpp ${IMGUI}/imgui_widgets.cpp)
+target_include_directories(ui_check PRIVATE ${NATIVE} ${IMGUI})
+enable_testing()
+add_test(NAME interaction COMMAND ui_check)
+
+add_test(NAME context_recreation COMMAND ui_check --clock-repro)
+add_executable(spawn_layout_check SpawnLayoutCheck.cpp)
+target_include_directories(spawn_layout_check PRIVATE ${NATIVE})
+add_test(NAME spawn_layout COMMAND spawn_layout_check)
+add_executable(display_runtime_check DisplayRuntimeCheck.cpp)
+target_include_directories(display_runtime_check PRIVATE ${NATIVE})
+add_test(NAME display_runtime COMMAND display_runtime_check)
+add_executable(version73_check Version73Check.cpp)
+target_include_directories(version73_check PRIVATE ${NATIVE})
+add_test(NAME version73 COMMAND version73_check)

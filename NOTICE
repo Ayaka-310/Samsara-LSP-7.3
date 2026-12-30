@@ -1,0 +1,40 @@
+Samsara LSP
+
+This release and its new modifications are distributed under GNU AGPL version 3.
+The original supplied project included a GPLv3 license. Existing GPLv3-covered
+code retains that license; combination with AGPLv3-covered modifications is
+permitted under GPLv3 section 13. The original license text is preserved in
+LICENSES/GPL-3.0.txt. No third-party copyright notices are removed.
+
+Third-party components retain their licenses:
+- Dear ImGui: menu/src/main/cpp/third_party/imgui/LICENSE.txt (MIT).
+- libxposed API (compile-only): lsp/libs/LICENSE-libxposed.txt (Apache-2.0).
+- Font licenses: menu/src/main/fonts/*OFL.txt and APK assets/licenses/*OFL.txt (SIL OFL 1.1).
+
+The APK is debug-signed and includes UI demonstrations and experimental
+game adapters for the explicitly supported game build. Corresponding source and
+build instructions are provided in this repository and the matching release.
+
+- Dobby static ARM64 hook library: menu/src/main/cpp/third_party/dobby/LICENSE (Apache-2.0).
+
+Portrait images are extracted from the user-supplied character/monster archive.
+Original game artwork retains its original copyright; the project code license
+does not relicense the game artwork.
+
+The optional feature implementations under menu/src/main/cpp/entity/features
+are adapted from the user-supplied ModGlass 2.2.95 extraction and matching local
+source tree. Original projects are unchanged; this module supplies its own menu,
+private storage, build-checked lifecycle and game-thread dispatch.
+The optional sky adapter menu/src/main/assets/sky/libsky_api_verified.so
+is a supplied precompiled dependency, SHA256
+df9adcd1c998787a5358f2cdde878cbcbff3c7851e094c8e563241f9ef281006.
+Its corresponding source is not supplied. The sky runtime is rebuilt from source,
+but this dependency is not represented as a complete source rebuild.
+Supplied sky artwork retains its original copyright.
+
+Music API protocol and lyric handling are adapted with reference to DangoMusic,
+Sorihiko/DangoMusic, commit a104312f2ee978ad812941a7304720377841fa44,
+https://github.com/Sorihiko/DangoMusic (GPL-3.0; text in LICENSES/GPL-3.0.txt).
+This Android module supplies its own UI and Android MediaPlayer implementation.
+ZXing Core 3.5.3 retains its Apache-2.0 license. Music and album artwork retain
+their respective owners' rights; login and stream availability follow the service.
